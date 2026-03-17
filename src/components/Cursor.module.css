@@ -1,0 +1,81 @@
+.dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width .15s, height .15s, background .15s, opacity .15s, transform .15s;
+  mix-blend-mode: difference;
+}
+.dot[data-state="btn"] { width: 12px; height: 12px; background: var(--purple2); }
+.dot[data-state="txt"] { width: 2px; height: 22px; border-radius: 1px; background: var(--cyan); }
+
+.ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(139,92,246,.7);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition:
+    width  .25s cubic-bezier(.16,1,.3,1),
+    height .25s cubic-bezier(.16,1,.3,1),
+    border-color .3s,
+    opacity .2s,
+    transform .15s;
+  will-change: left, top;
+}
+.ring[data-state="btn"] { width: 52px; height: 52px; border-color: rgba(139,92,246,.9); border-width: 2px; }
+.ring[data-state="txt"] { opacity: 0; }
+
+.glow {
+  position: fixed;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,.13) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 99997;
+  transform: translate(-50%, -50%);
+  transition: opacity .3s, background .4s;
+}
+
+.trail {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99996;
+  animation: trail-fade .6s ease forwards;
+}
+@keyframes trail-fade {
+  0%   { transform: translate(-50%,-50%) scale(1); opacity: .7; }
+  100% { transform: translate(-50%,-50%) scale(0); opacity: 0;  }
+}
+
+.ripple {
+  position: fixed;
+  border-radius: 50%;
+  border: 1.5px solid rgba(139,92,246,.8);
+  pointer-events: none;
+  z-index: 99995;
+  animation: ripple-out .55s cubic-bezier(.2,.8,.4,1) forwards;
+}
+@keyframes ripple-out {
+  0%   { width: 0;    height: 0;    opacity: 1; transform: translate(-50%,-50%); }
+  100% { width: 90px; height: 90px; opacity: 0; transform: translate(-50%,-50%); }
+}
+
+.rippleFill {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(139,92,246,.15);
+  pointer-events: none;
+  z-index: 99994;
+  animation: ripple-fill .35s ease forwards;
+}
+@keyframes ripple-fill {
+  0%   { width: 0;    height: 0;    opacity: 1; transform: translate(-50%,-50%); }
+  100% { width: 40px; height: 40px; opacity: 0; transform: translate(-50%,-50%); }
+}
